@@ -1,0 +1,42 @@
+volumes:
+  pg_data:
+  static:
+  media:
+
+services:
+  db:
+    image: postgres:13
+    env_file: .env
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  backend:
+    image: ${DOCKER_USERNAME:?Set DOCKER_USERNAME}/kittygram_backend:${IMAGE_TAG:-latest}
+    env_file: .env
+    volumes:
+      - static:/static
+      - media:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+  frontend:
+    image: ${DOCKER_USERNAME:?Set DOCKER_USERNAME}/kittygram_frontend:${IMAGE_TAG:-latest}
+    command: cp -r /app/build/. /static/
+    volumes:
+      - static:/static
+  gateway:
+    image: ${DOCKER_USERNAME:?Set DOCKER_USERNAME}/kittygram_gateway:${IMAGE_TAG:-latest}
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-9000}:80"
+    volumes:
+      - static:/static:ro
+      - media:/media:ro
+    depends_on:
+      backend:
+        condition: service_started
+      frontend:
+        condition: service_completed_successfully
