@@ -41,7 +41,7 @@ docker compose exec backend python manage.py test cats
 
 CI дополнительно выполняет `ruff==0.8.0 check backend/`, штатный React-тест
 (`npm ci && CI=true npm test -- --watchAll=false`) и сборку всех трёх образов.
-Ветка `main` защищена последовательностью задач workflow: образы собираются
+В workflow для ветки `main` образы собираются
 только после успешного завершения тестов бэкенда и фронтенда.
 
 ## GitHub Actions и Docker Hub
