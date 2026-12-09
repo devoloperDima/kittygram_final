@@ -1,6 +1,8 @@
 # Kittygram: Docker и CI/CD
 
-Kittygram — приложение для публикации фотографий котиков. Django REST API,
+Kittygram — приложение для публикации фотографий котиков. Пользователи могут
+регистрироваться, входить по токену, добавлять и редактировать карточки котиков
+с фотографией, годом рождения, цветом и достижениями. Django REST API,
 React, PostgreSQL 13 и Nginx запускаются четырьмя сервисами Docker Compose.
 
 ## Запуск на localhost
@@ -47,9 +49,9 @@ CI дополнительно выполняет `ruff==0.8.0 check backend/`, �
 ## GitHub Actions и Docker Hub
 
 Workflow хранится в `.github/workflows/main.yml`, его копия для проверки —
-`kittygram_workflow.yml` в корне. Запуск: push в `main` или
-`codex/kittygram-cicd`, pull request в `main`, либо кнопка Run workflow.
-В pull request выполняются тесты, публикация образов не запускается.
+`kittygram_workflow.yml` в корне. Тесты запускаются при push в любую ветку, pull request в `main` или вручную
+через Run workflow. Сборка и публикация образов разрешены только для `main`.
+В pull request выполняются только тесты.
 
 В **Settings → Secrets and variables → Actions** добавьте repository secrets:
 

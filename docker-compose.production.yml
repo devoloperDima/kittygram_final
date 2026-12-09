@@ -18,7 +18,7 @@ services:
     image: ${DOCKER_USERNAME:?Set DOCKER_USERNAME}/kittygram_backend:${IMAGE_TAG:-latest}
     env_file: .env
     volumes:
-      - static:/static
+      - static:/app/static
       - media:/app/media
     depends_on:
       db:
